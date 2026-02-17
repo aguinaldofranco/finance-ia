@@ -1,7 +1,7 @@
-const Transations = () => {
+const TransationsPage = () => {
     return ( 
         <h1>Transactions Page</h1>
      );
 }
  
-export default Transations;
+export default TransationsPage;
