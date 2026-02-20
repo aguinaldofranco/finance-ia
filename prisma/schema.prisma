@@ -13,7 +13,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model Transactions {
+model Transaction {
   id            String                   @id @default(uuid())
   name          String
   type          TransactionsType
