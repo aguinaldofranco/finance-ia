@@ -10,7 +10,7 @@ const TrasactionsPage = async () => {
     <div className="space-y-6 p-6">
       <div className="mb-4 flex items-center justify-between p-8">
         <h1 className="text-2xl font-bold">Transação</h1>
-        <Button className="rounded-full">
+        <Button className="rounded-full font-bold">
           Adicionar transação
           <ArrowDownUpIcon className="mr-1" />
         </Button>
