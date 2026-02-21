@@ -1,8 +1,24 @@
-import { db } from "@/app/_lib/prisma";
+import { ArrowDownUpIcon } from "lucide-react";
+import { Button } from "../_components/ui/button";
+import prisma from "../../_lib/prisma";
+import { DataTable } from "../_components/ui/data-table";
+import { TransactionColumns } from "./_columns";
 
-export default async function Test() {
-  const data = await db.$queryRaw`SELECT 1`;
-  console.log(data);
+const TrasactionsPage = async () => {
+  const transactions = await prisma.transaction.findMany({});
+  return (
+    <div className="space-y-6 p-6">
+      <div className="mb-4 flex items-center justify-between p-8">
+        <h1 className="text-2xl font-bold">Transação</h1>
+        <Button className="rounded-full">
+          Adicionar transação
+          <ArrowDownUpIcon className="mr-1" />
+        </Button>
+      </div>
 
-  return <div>OK</div>;
-}
+      <DataTable columns={TransactionColumns} data={transactions} />
+    </div>
+  );
+};
+
+export default TrasactionsPage;
