@@ -5,28 +5,10 @@ import { Transaction } from "@/src/generated/client";
 import TrasactionsTypeBadge from "../_components/type-badge";
 import { PencilIcon, TrashIcon } from "lucide-react";
 import { Button } from "@/app/_components/ui/button";
-
-export const TRANSACTION_CATEGORY_LABLES = {
-  EDUCATION: "Educação",
-  ENTERTAINMENT: "Entretenimento",
-  FOOD: "Alimentação",
-  HEALTH: "Saúde",
-  HOUSING: "Moradia",
-  OTHER: "Outro",
-  SALARY: "Salário",
-  TRANSPORTATION: "Transporte",
-  UTILITY: "Utilidades",
-};
-
-export const TRANSACTION_PAYMENT_METHOD_LABLES = {
-  BANK_TRANSFER: "Transferência Bancária",
-  BANK_SLIP: "Boleto bancário",
-  CASH: "Dinheiro",
-  CREDIT_CARD: "Cartão de Crédito",
-  DEBIT_CARD: "Cartão de Débito",
-  OTHER: "Outros",
-  PIX: "Pix",
-};
+import {
+  TRANSACTION_CATEGORY_LABLES,
+  TRANSACTION_PAYMENT_METHOD_LABLES,
+} from "@/app/_components/_constants/transactions";
 
 export const TransactionColumns: ColumnDef<Transaction>[] = [
   {
