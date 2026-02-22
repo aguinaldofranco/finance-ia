@@ -19,7 +19,7 @@
 //   globalThis.prisma = db;
 // }
 
-import { PrismaClient } from "../app/generated/prisma/client";
+import { PrismaClient } from "@/generated/prisma";
 import { PrismaPg } from "@prisma/adapter-pg";
 const globalForPrisma = global as unknown as {
   prisma: PrismaClient;

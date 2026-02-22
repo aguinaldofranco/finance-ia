@@ -1,7 +1,7 @@
 //"use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { Transaction } from "@/app/generated/prisma/client";
+import { Transaction } from "@/src/generated/client";
 import TrasactionsTypeBadge from "../_components/type-badge";
 import { PencilIcon, TrashIcon } from "lucide-react";
 import { Button } from "@/app/_components/ui/button";
