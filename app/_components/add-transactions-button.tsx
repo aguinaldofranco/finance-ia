@@ -1,4 +1,5 @@
 "use client";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -43,7 +44,6 @@ import {
   TRANSACTIONS_METHOD_OPTIONS,
 } from "./_constants/transactions";
 import { DatePicker } from "./ui/date-picker";
-
 const formSchema = z.object({
   name: z.string().trim().min(1, {
     message: "nome obrigatório!",
@@ -80,8 +80,12 @@ const AddTransactionButton = () => {
     },
   });
 
-  const onsubmit = (data: FormSchema) => {
-    console.log({ data });
+  const onsubmit = async (data: FormSchema) => {
+    try {
+      console.log({ data });
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -128,7 +132,11 @@ const AddTransactionButton = () => {
                   <FormControl>
                     <MoneyInput
                       placeholder="Digite o seu valor..."
-                      {...field}
+                      onValueChange={({ floatValue }) =>
+                        field.onChange(floatValue)
+                      }
+                      onBlur={field.onBlur}
+                      disabled={field.disabled}
                     />
                   </FormControl>
                   <FormDescription />

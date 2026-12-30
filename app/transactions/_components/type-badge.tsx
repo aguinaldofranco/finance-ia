@@ -1,4 +1,4 @@
-import { Transaction, TransactionsType } from "@/app/generated/prisma/client";
+import { Transaction, TransactionsType } from "@/src/generated/client";
 import { Badge, CircleIcon } from "lucide-react";
 
 interface TransactionTypeBadgeProps {
